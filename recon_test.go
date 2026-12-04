@@ -93,7 +93,7 @@ var _ os.FileInfo = (*PutioFileInfo)(nil)
 
 func (fi *PutioFileInfo) Name() string       { return fi.File.Name }
 func (fi *PutioFileInfo) Size() int64        { return fi.File.Size }
-func (fi *PutioFileInfo) ModTime() time.Time { return fi.File.CreatedAt.Time }
+func (fi *PutioFileInfo) ModTime() time.Time { return fi.CreatedAt.Time }
 func (fi *PutioFileInfo) Sys() interface{}   { return nil }
 func (fi *PutioFileInfo) IsDir() bool        { return fi.File.IsDir() }
 func (fi *PutioFileInfo) Mode() os.FileMode {
