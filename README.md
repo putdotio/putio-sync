@@ -1,41 +1,51 @@
-putio-sync
-==========
+<div align="center">
+  <p><img src="https://static.put.io/images/putio-boncuk.png" width="72" alt=""></p>
+  <h1>put.io Sync</h1>
+  <p>Keep a folder on your computer in sync with your put.io account from the command line.</p>
+</div>
 
-Command-line program to sync a folder between put.io and your computer.
+## Install
 
-**WARNING: The project is still in development and features are subject to change!**
+[Download the latest release](https://github.com/putdotio/putio-sync/releases/latest)
+or install on macOS with [Homebrew](https://brew.sh/):
 
-If you are using MacOS or Windows, you can install desktop version: [putio-sync-desktop](https://github.com/putdotio/putio-sync-desktop).
-
-Installing
-----------
-
-If you are on macOS you can install with [Homebrew](https://brew.sh/):
 ```sh
 brew install putdotio/tap/putio-sync
 ```
 
-> [!NOTE]
-> If you previously installed via the old tap (`putdotio/putio-sync`), you'll need to uninstall first and reinstall with the new formula name:
-> ```sh
-> brew uninstall putio-sync
-> brew untap putdotio/putio-sync
-> brew install putdotio/tap/putio-sync
-> ```
+Prefer a desktop app? Use [Sync Desktop](https://github.com/putdotio/putio-sync-desktop)
+on macOS or Windows.
 
-Otherwise, get the latest binary from [releases page](https://github.com/putdotio/putio-sync/releases).
+## Sync a folder
 
-Usage
------
+Sync works in both directions between `~/putio-sync` and `/putio-sync` in your
+account. It creates missing folders and keeps watching for changes.
 
-Run the program with your account credentials:
+Supply your OAuth access token as `PUTIO_TOKEN` from your secret manager.
+Run this in the same shell:
+
 ```sh
-PUTIO_Username=<username> PUTIO_Password=<password> putio-sync
+PUTIO_Password="token/${PUTIO_TOKEN:?Set PUTIO_TOKEN first}" putio-sync
 ```
 
-Then program is going to sync the contents of these folders:
-- **$HOME/putio-sync** in your computer
-- **/putio-sync** in your Put.io account
+The [token prefix](./config.go) replaces the need for a username and password.
+Press Ctrl+C to stop syncing.
 
-The folders are created if they don't exist.
-Files will be synced periodically or when a change has been detected.
+## Migrate from the old Homebrew tap
+
+If you installed from `putdotio/putio-sync`, switch to the current tap:
+
+```sh
+brew uninstall putio-sync
+brew untap putdotio/putio-sync
+brew install putdotio/tap/putio-sync
+```
+
+## Docs
+
+- [Contributing](./CONTRIBUTING.md)
+- [Security](https://github.com/putdotio/.github/blob/main/SECURITY.md)
+
+## License
+
+[MIT](./LICENSE)
