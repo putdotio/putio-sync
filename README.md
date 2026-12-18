@@ -31,16 +31,6 @@ PUTIO_Password="token/${PUTIO_TOKEN:?Set PUTIO_TOKEN first}" putio-sync
 The [token prefix](./config.go) replaces the need for a username and password.
 Press Ctrl+C to stop syncing.
 
-## Migrate from the old Homebrew tap
-
-If you installed from `putdotio/putio-sync`, switch to the current tap:
-
-```sh
-brew uninstall putio-sync
-brew untap putdotio/putio-sync
-brew install putdotio/tap/putio-sync
-```
-
 ## Docs
 
 - [Contributing](./CONTRIBUTING.md)
