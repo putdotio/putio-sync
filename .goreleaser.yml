@@ -12,6 +12,7 @@ builds:
       - amd64
     env:
       - CGO_ENABLED=1
+      - MACOSX_DEPLOYMENT_TARGET=15.0
   - id: linux_windows
     main: ./cmd/putio-sync/main.go
     goos:
