@@ -41,7 +41,7 @@ jobs:
   goreleaser:
     name: Build and release binary
     needs: test
-    runs-on: macos-latest
+    runs-on: ${{ vars.CI_RUNNER_MACOS || 'zci-macos' }}
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/checkout@v5
