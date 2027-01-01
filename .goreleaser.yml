@@ -51,4 +51,4 @@ brews:
     install: |
       bin.install "putio-sync"
     test: |
-      system "#{bin}/putio-sync -version"
+      system "#{bin}/putio-sync", "-version"
